@@ -31,16 +31,22 @@ pushing.
 ## Architecture
 
 ```
-index.js                          SDK wiring only: handlers registered before connect()
-src/devices/index.js              registry of the device blueprints + dispatch helpers
-src/devices/<type>.js             one device type per file (buildDevice, onPoll, onSetValue...)
+index.js                          entry point: creates the SDK client, registers, connects
+src/app.js                        SDK wiring: every handler, registered before connect()
+src/watchtower.js                 Watchtower HTTP API client (/v1/metrics, /v1/update), fetch injectable
+src/monitor.js                    reads Watchtower on its own timer: states, connection status,
+                                  scene triggers, widget nudges; runs the updates
+src/devices/index.js              registry of the device blueprints
+src/devices/watchtower.js         the Watchtower device (features, states, trigger keys)
+src/actions.js                    Configuration screen actions (manifest `actions`)
 src/scenes.js                     scene action handlers (manifest `scene_actions`)
 src/widgets.js                    dashboard widget handlers (manifest `widgets`)
+src/messages.js                   user-facing texts shown by the code (en, fr, de, es)
 src/config.js                     DEFAULT_CONFIG (mirrors the manifest defaults) + normalization
-src/weather.js                    example driver (Open-Meteo)
 gladys-assistant-integration.json manifest: name, config_schema, actions, image...
-docs/en.md, docs/fr.md            user documentation, re-hosted by Gladys (mandatory)
+docs/{en,fr,de,es}.md             user documentation, re-hosted by Gladys (mandatory)
 test/                             node --test, against the SDK's fake Gladys (integration-sdk/testing)
+test/helpers/                     fake Watchtower (injected fetch) + setup of the real wiring
 .github/scripts/release.mjs       release helpers (manifest bump, changelog), tested in test/
 ```
 

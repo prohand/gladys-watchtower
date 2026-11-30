@@ -277,7 +277,8 @@ export function createMonitor(gladys, { fetch, logger = defaultLogger } = {}) {
       const currentGeneration = generation;
       // Gladys may have lost the status while the integration was away.
       lastConnection = null;
-      await refresh();
+      // Never reuse a reading started with the previous configuration.
+      await refresh({ fresh: true });
       if (currentGeneration === generation) {
         schedule(currentGeneration);
       }
