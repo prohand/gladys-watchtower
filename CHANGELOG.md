@@ -13,5 +13,20 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Watchtower integration, created from the Gladys JavaScript template.
+- Local connection to the Watchtower HTTP API (`/v1/metrics`, `/v1/update`), protected by its API token: address, token and refresh interval in the configuration, connection status in the Configuration screen.
+- Watchtower device: containers checked, updated and failed at the last scan, scans since start and scans skipped, with history.
+- Configuration actions: test the connection, update the containers now (all of them or some images).
+- Scene triggers: Watchtower scan completed (filter on the result) and Watchtower online / offline.
+- Scene actions: update the containers (outputs: finished, checked, updated, failed) and read the Watchtower status.
+- Dashboard widget: last scan figures, connection, scan counters and an "Update now" button.
+- Texts in English, French, German and Spanish; documentation in the four languages.
+
+### Changed
+
+- `@gladysassistant/integration-sdk` checked against the latest release: already at 0.16.1, no upgrade needed.
+
+### Removed
+
+- The template's demo devices, Open-Meteo weather driver, demo scene trigger, scene action and widget.
 
 [Unreleased]: https://github.com/prohand/gladys-watchtower/commits/main

@@ -26,6 +26,12 @@ once users can update.
 
 In scope: the code of this repository and the Docker image it publishes.
 
+The integration reaches Watchtower on the local network with the API token
+entered in its configuration: the token is sent only to the configured
+Watchtower address and never written to the logs. A flaw that leaks it is in
+scope.
+
 Out of scope: Gladys Assistant itself (report to
 [GladysAssistant/Gladys](https://github.com/GladysAssistant/Gladys/security)) and
-the third-party services and APIs this integration talks to.
+Watchtower itself (report to
+[containrrr/watchtower](https://github.com/containrrr/watchtower)).

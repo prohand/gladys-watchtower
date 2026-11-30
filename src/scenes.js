@@ -1,41 +1,59 @@
 // -----------------------------------------------------------------------------
-// Scene actions (SDK v0.14+, Gladys 5.1+).
-//
-// A scene action is an OPERATION a scene author places in a scene, with
-// parameters and a result: "identify this device", "take a snapshot", "clean
-// these rooms". Each one is declared in the manifest `scene_actions` field
-// (key, label, `fields` in the config_schema grammar, scalar `outputs`) and
-// handled here, keyed by that same `key`; index.js registers every entry with
+// Scene actions (manifest `scene_actions`), registered by src/app.js with
 // `gladys.onSceneAction(key, ...)`.
 //
-// Scene TRIGGERS are the other direction ("this happened"): they are fired by
-// the device that observes the event, see src/devices/motionSensor.js.
-//
 // The rules that matter:
-//   - `fields` arrive RESOLVED: scene variables substituted, defaults applied,
-//     validated by the core; a `"source": "devices"` field is the chosen
-//     device external_id;
-//   - resolve an object of the declared `outputs` (scalars only), readable by
-//     the following actions of the scene, or `undefined` for none. Keys not
-//     declared in the manifest are dropped by the core;
-//   - throwing fails THIS action only: the scene logs it and continues. A
-//     scene action is never a condition: return an output and let the scene
-//     author gate on it;
-//   - never fire a scene event as a consequence of a received action: a scene
-//     bound to that event would loop through the integration.
+//   - `fields` arrive RESOLVED (scene variables substituted, defaults applied);
+//   - resolve the declared `outputs` (scalars only); a declared output left
+//     out is null for the following actions of the scene;
+//   - throwing fails THIS action only: the scene logs it and continues;
+//   - never fire a scene event as a consequence of a received action, or a
+//     scene bound to that event loops through the integration: the update
+//     runs `silent`, and the refresh leaves the triggers to the next timer
+//     reading (src/monitor.js).
+//
+// The scene triggers (`scan_completed`, `availability_changed`) are fired by
+// src/monitor.js, which sees the events happen.
 // -----------------------------------------------------------------------------
 
 import { createLogger } from '@gladysassistant/integration-sdk';
-import { signalDevice } from './devices/index.js';
+import { parseImages } from './watchtower.js';
 
 const logger = createLogger({ name: 'scenes' });
 
+// The manifest gives `run_update` 120 s (`timeout_seconds`), counted from
+// the moment the scene reaches it: answer before, with `completed: false`
+// when Watchtower is still pulling images.
+export const SCENE_UPDATE_WAIT_MS = 100_000;
+
+function figures(metrics) {
+  return metrics
+    ? { scanned: metrics.scanned, updated: metrics.updated, failed: metrics.failed }
+    : {};
+}
+
 export const SCENE_ACTIONS = {
-  // The ack is awaited under the action's `timeout_seconds` (15 s in the
-  // manifest), counted from the moment the scene reaches the action.
-  async identify_device(gladys, { fields, config }) {
-    logger.info(`Scene action identify_device <- ${fields.device}`);
-    const signalled = await signalDevice(gladys, fields.device, config);
-    return { signalled };
+  async run_update(monitor, fields) {
+    const images = parseImages(fields?.images);
+    logger.info('Scene action run_update');
+    const result = await monitor.runUpdate({
+      images,
+      waitMs: SCENE_UPDATE_WAIT_MS,
+      silent: true,
+    });
+    return { completed: result.completed, ...figures(result.metrics) };
+  },
+
+  async refresh_status(monitor) {
+    logger.info('Scene action refresh_status');
+    const snapshot = await monitor.refresh({ events: false });
+    if (!snapshot.online) {
+      return { online: false };
+    }
+    return {
+      online: true,
+      ...figures(snapshot.metrics),
+      scans_total: snapshot.metrics.scansTotal,
+    };
   },
 };
