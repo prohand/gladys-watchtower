@@ -8,8 +8,8 @@
     "de": "Verfolgen Sie Container-Updates von Watchtower und starten Sie sie aus Gladys.",
     "es": "Siga las actualizaciones de contenedores de Watchtower y lánzelas desde Gladys."
   },
-  "version": "1.0.0",
-  "docker_image": "ghcr.io/prohand/gladys-watchtower:1.0.0",
+  "version": "1.1.0",
+  "docker_image": "ghcr.io/prohand/gladys-watchtower:1.1.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-watchtower/main/cover.png",
   "categories": ["servers"],
@@ -219,7 +219,12 @@
         {
           "key": "result",
           "type": "string",
-          "label": { "en": "Result", "fr": "Résultat", "de": "Ergebnis", "es": "Resultado" }
+          "label": {
+            "en": "Result",
+            "fr": "Résultat",
+            "de": "Ergebnis",
+            "es": "Resultado"
+          }
         },
         {
           "key": "scanned",
@@ -271,11 +276,21 @@
         {
           "key": "status",
           "type": "multi_select",
-          "label": { "en": "Status", "fr": "État", "de": "Status", "es": "Estado" },
+          "label": {
+            "en": "Status",
+            "fr": "État",
+            "de": "Status",
+            "es": "Estado"
+          },
           "options": [
             {
               "value": "online",
-              "label": { "en": "Online", "fr": "En ligne", "de": "Online", "es": "En línea" }
+              "label": {
+                "en": "Online",
+                "fr": "En ligne",
+                "de": "Online",
+                "es": "En línea"
+              }
             },
             {
               "value": "offline",
@@ -293,7 +308,12 @@
         {
           "key": "status",
           "type": "string",
-          "label": { "en": "Status", "fr": "État", "de": "Status", "es": "Estado" }
+          "label": {
+            "en": "Status",
+            "fr": "État",
+            "de": "Status",
+            "es": "Estado"
+          }
         },
         {
           "key": "error",
