@@ -3,79 +3,108 @@
   "type": "device",
   "name": "Watchtower",
   "description": {
-    "en": "Mises à jour automatiques des conteneurs",
-    "fr": "Intégration Watchtower pour Gladys Assistant.",
-    "de": "Watchtower-Integration für Gladys Assistant.",
-    "es": "Integración de Watchtower para Gladys Assistant."
+    "en": "Follow Watchtower container updates and start them from Gladys.",
+    "fr": "Suivez les mises à jour de conteneurs de Watchtower et lancez-les depuis Gladys.",
+    "de": "Verfolgen Sie Container-Updates von Watchtower und starten Sie sie aus Gladys.",
+    "es": "Siga las actualizaciones de contenedores de Watchtower y lánzelas desde Gladys."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/prohand/gladys-watchtower:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-watchtower/main/cover.png",
   "categories": ["servers"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Enable the Watchtower HTTP API",
+        "fr": "Activer l'API HTTP de Watchtower",
+        "de": "HTTP-API von Watchtower aktivieren",
+        "es": "Activar la API HTTP de Watchtower"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Start Watchtower with WATCHTOWER_HTTP_API_METRICS=true, WATCHTOWER_HTTP_API_UPDATE=true, WATCHTOWER_HTTP_API_TOKEN=<a long random token> and WATCHTOWER_HTTP_API_PERIODIC_POLLS=true (keeps its scheduled checks), and publish its port 8080. Then enter its address and token below.",
+        "fr": "Lancez Watchtower avec WATCHTOWER_HTTP_API_METRICS=true, WATCHTOWER_HTTP_API_UPDATE=true, WATCHTOWER_HTTP_API_TOKEN=<un long jeton aléatoire> et WATCHTOWER_HTTP_API_PERIODIC_POLLS=true (garde ses vérifications planifiées), et publiez son port 8080. Saisissez ensuite son adresse et son jeton ci-dessous.",
+        "de": "Starten Sie Watchtower mit WATCHTOWER_HTTP_API_METRICS=true, WATCHTOWER_HTTP_API_UPDATE=true, WATCHTOWER_HTTP_API_TOKEN=<ein langes Zufallstoken> und WATCHTOWER_HTTP_API_PERIODIC_POLLS=true (behält die geplanten Prüfungen bei) und veröffentlichen Sie seinen Port 8080. Geben Sie dann unten Adresse und Token ein.",
+        "es": "Inicie Watchtower con WATCHTOWER_HTTP_API_METRICS=true, WATCHTOWER_HTTP_API_UPDATE=true, WATCHTOWER_HTTP_API_TOKEN=<un token aleatorio largo> y WATCHTOWER_HTTP_API_PERIODIC_POLLS=true (mantiene sus comprobaciones programadas), y publique su puerto 8080. Después introduzca su dirección y su token abajo."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://containrrr.dev/watchtower/http-api-mode/",
+          "label": {
+            "en": "Watchtower HTTP API",
+            "fr": "API HTTP de Watchtower",
+            "de": "HTTP-API von Watchtower",
+            "es": "API HTTP de Watchtower"
+          }
+        },
+        {
+          "url": "https://containrrr.dev/watchtower/metrics/",
+          "label": {
+            "en": "Watchtower metrics",
+            "fr": "Métriques de Watchtower",
+            "de": "Watchtower-Metriken",
+            "es": "Métricas de Watchtower"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "url",
+      "type": "string",
+      "label": {
+        "en": "Watchtower address",
+        "fr": "Adresse de Watchtower",
+        "de": "Adresse von Watchtower",
+        "es": "Dirección de Watchtower"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Address of the Watchtower HTTP API on your network, port included.",
+        "fr": "Adresse de l'API HTTP de Watchtower sur votre réseau, port compris.",
+        "de": "Adresse der HTTP-API von Watchtower in Ihrem Netzwerk, einschließlich Port.",
+        "es": "Dirección de la API HTTP de Watchtower en su red, puerto incluido."
+      },
+      "placeholder": {
+        "en": "e.g. http://192.168.1.10:8080",
+        "fr": "ex. http://192.168.1.10:8080",
+        "de": "z. B. http://192.168.1.10:8080",
+        "es": "p. ej. http://192.168.1.10:8080"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "api_token",
+      "type": "secret",
+      "label": {
+        "en": "API token",
+        "fr": "Jeton d'API",
+        "de": "API-Token",
+        "es": "Token de API"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "description": {
+        "en": "The value of WATCHTOWER_HTTP_API_TOKEN.",
+        "fr": "La valeur de WATCHTOWER_HTTP_API_TOKEN.",
+        "de": "Der Wert von WATCHTOWER_HTTP_API_TOKEN.",
+        "es": "El valor de WATCHTOWER_HTTP_API_TOKEN."
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the Watchtower figures are read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture des chiffres de Watchtower, en secondes (une minute minimum).",
+        "de": "Wie oft die Watchtower-Werte gelesen werden, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de las cifras de Watchtower, en segundos (un minuto como mínimo)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +114,370 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
     },
     {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "update_now",
+      "label": {
+        "en": "Update containers now",
+        "fr": "Mettre à jour les conteneurs",
+        "de": "Container jetzt aktualisieren",
+        "es": "Actualizar los contenedores"
+      },
+      "timeout_seconds": 120,
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "key": "images",
+          "type": "string",
+          "label": {
+            "en": "Images (optional)",
+            "fr": "Images (facultatif)",
+            "de": "Images (optional)",
+            "es": "Imágenes (opcional)"
+          },
+          "description": {
+            "en": "Comma-separated images to update; empty: every container Watchtower monitors.",
+            "fr": "Images à mettre à jour, séparées par des virgules ; vide : tous les conteneurs suivis.",
+            "de": "Zu aktualisierende Images, durch Kommas getrennt; leer: alle überwachten Container.",
+            "es": "Imágenes a actualizar, separadas por comas; vacío: todos los contenedores vigilados."
+          },
+          "placeholder": {
+            "en": "e.g. nginx, redis",
+            "fr": "ex. nginx, redis",
+            "de": "z. B. nginx, redis",
+            "es": "p. ej. nginx, redis"
+          },
+          "required": false
         }
       ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "scan_completed",
+      "label": {
+        "en": "Watchtower scan completed",
+        "fr": "Passage de Watchtower terminé",
+        "de": "Watchtower-Durchlauf beendet",
+        "es": "Pasada de Watchtower terminada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "Watchtower finished checking the containers, with or without updates.",
+        "fr": "Watchtower a fini de vérifier les conteneurs, avec ou sans mises à jour.",
+        "de": "Watchtower hat die Container geprüft, mit oder ohne Aktualisierungen.",
+        "es": "Watchtower terminó de revisar los contenedores, con o sin actualizaciones."
       },
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
+          "key": "result",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Result",
+            "fr": "Résultat",
+            "de": "Ergebnis",
+            "es": "Resultado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "no_update",
+              "label": {
+                "en": "Nothing to update",
+                "fr": "Rien à mettre à jour",
+                "de": "Nichts zu aktualisieren",
+                "es": "Nada que actualizar"
+              }
+            },
+            {
+              "value": "updated",
+              "label": {
+                "en": "Containers updated",
+                "fr": "Conteneurs mis à jour",
+                "de": "Container aktualisiert",
+                "es": "Contenedores actualizados"
+              }
+            },
+            {
+              "value": "failed",
+              "label": {
+                "en": "Some updates failed",
+                "fr": "Des mises à jour ont échoué",
+                "de": "Aktualisierungen fehlgeschlagen",
+                "es": "Algunas actualizaciones fallaron"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "result",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": { "en": "Result", "fr": "Résultat", "de": "Ergebnis", "es": "Resultado" }
+        },
+        {
+          "key": "scanned",
+          "type": "number",
+          "label": {
+            "en": "Containers checked",
+            "fr": "Conteneurs vérifiés",
+            "de": "Geprüfte Container",
+            "es": "Contenedores revisados"
+          }
+        },
+        {
+          "key": "updated",
+          "type": "number",
+          "label": {
+            "en": "Containers updated",
+            "fr": "Conteneurs mis à jour",
+            "de": "Aktualisierte Container",
+            "es": "Contenedores actualizados"
+          }
+        },
+        {
+          "key": "failed",
+          "type": "number",
+          "label": {
+            "en": "Updates failed",
+            "fr": "Mises à jour en échec",
+            "de": "Fehlgeschlagene Aktualisierungen",
+            "es": "Actualizaciones fallidas"
+          }
+        }
+      ]
+    },
+    {
+      "key": "availability_changed",
+      "label": {
+        "en": "Watchtower online / offline",
+        "fr": "Watchtower en ligne / hors ligne",
+        "de": "Watchtower online / offline",
+        "es": "Watchtower en línea / sin conexión"
+      },
+      "description": {
+        "en": "Watchtower stopped answering, or answers again.",
+        "fr": "Watchtower ne répond plus, ou répond de nouveau.",
+        "de": "Watchtower antwortet nicht mehr oder wieder.",
+        "es": "Watchtower dejó de responder, o vuelve a responder."
+      },
+      "fields": [
+        {
+          "key": "status",
+          "type": "multi_select",
+          "label": { "en": "Status", "fr": "État", "de": "Status", "es": "Estado" },
+          "options": [
+            {
+              "value": "online",
+              "label": { "en": "Online", "fr": "En ligne", "de": "Online", "es": "En línea" }
+            },
+            {
+              "value": "offline",
+              "label": {
+                "en": "Offline",
+                "fr": "Hors ligne",
+                "de": "Offline",
+                "es": "Sin conexión"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "status",
+          "type": "string",
+          "label": { "en": "Status", "fr": "État", "de": "Status", "es": "Estado" }
+        },
+        {
+          "key": "error",
+          "type": "string",
+          "label": {
+            "en": "Reason (when offline)",
+            "fr": "Raison (si hors ligne)",
+            "de": "Grund (wenn offline)",
+            "es": "Motivo (si sin conexión)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "run_update",
+      "label": {
+        "en": "Update containers",
+        "fr": "Mettre à jour les conteneurs",
+        "de": "Container aktualisieren",
+        "es": "Actualizar los contenedores"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Ask Watchtower to update the containers now, all of them or some images.",
+        "fr": "Demande à Watchtower de mettre à jour les conteneurs maintenant, tous ou certaines images.",
+        "de": "Bittet Watchtower, die Container jetzt zu aktualisieren, alle oder bestimmte Images.",
+        "es": "Pide a Watchtower que actualice los contenedores ahora, todos o algunas imágenes."
+      },
+      "timeout_seconds": 120,
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "key": "images",
+          "type": "string",
+          "label": {
+            "en": "Images (optional)",
+            "fr": "Images (facultatif)",
+            "de": "Images (optional)",
+            "es": "Imágenes (opcional)"
+          },
+          "description": {
+            "en": "Comma-separated images to update; empty: every container Watchtower monitors.",
+            "fr": "Images à mettre à jour, séparées par des virgules ; vide : tous les conteneurs suivis.",
+            "de": "Zu aktualisierende Images, durch Kommas getrennt; leer: alle überwachten Container.",
+            "es": "Imágenes a actualizar, separadas por comas; vacío: todos los contenedores vigilados."
+          },
+          "placeholder": {
+            "en": "e.g. nginx, redis",
+            "fr": "ex. nginx, redis",
+            "de": "z. B. nginx, redis",
+            "es": "p. ej. nginx, redis"
+          },
+          "required": false
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "completed",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Update finished",
+            "fr": "Mise à jour terminée",
+            "de": "Aktualisierung beendet",
+            "es": "Actualización terminada"
+          }
+        },
+        {
+          "key": "scanned",
+          "type": "number",
+          "label": {
+            "en": "Containers checked",
+            "fr": "Conteneurs vérifiés",
+            "de": "Geprüfte Container",
+            "es": "Contenedores revisados"
+          }
+        },
+        {
+          "key": "updated",
+          "type": "number",
+          "label": {
+            "en": "Containers updated",
+            "fr": "Conteneurs mis à jour",
+            "de": "Aktualisierte Container",
+            "es": "Contenedores actualizados"
+          }
+        },
+        {
+          "key": "failed",
+          "type": "number",
+          "label": {
+            "en": "Updates failed",
+            "fr": "Mises à jour en échec",
+            "de": "Fehlgeschlagene Aktualisierungen",
+            "es": "Actualizaciones fallidas"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_status",
+      "label": {
+        "en": "Read the Watchtower status",
+        "fr": "Lire l'état de Watchtower",
+        "de": "Watchtower-Status lesen",
+        "es": "Leer el estado de Watchtower"
+      },
+      "description": {
+        "en": "Read the Watchtower figures now, for the next actions of the scene.",
+        "fr": "Lit les chiffres de Watchtower maintenant, pour les actions suivantes de la scène.",
+        "de": "Liest die Watchtower-Werte jetzt, für die nächsten Aktionen der Szene.",
+        "es": "Lee las cifras de Watchtower ahora, para las siguientes acciones de la escena."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "online",
+          "type": "boolean",
+          "label": {
+            "en": "Watchtower online",
+            "fr": "Watchtower en ligne",
+            "de": "Watchtower online",
+            "es": "Watchtower en línea"
+          }
+        },
+        {
+          "key": "scanned",
+          "type": "number",
+          "label": {
+            "en": "Containers checked (last scan)",
+            "fr": "Conteneurs vérifiés (dernier passage)",
+            "de": "Geprüfte Container (letzter Durchlauf)",
+            "es": "Contenedores revisados (última pasada)"
+          }
+        },
+        {
+          "key": "updated",
+          "type": "number",
+          "label": {
+            "en": "Containers updated (last scan)",
+            "fr": "Conteneurs mis à jour (dernier passage)",
+            "de": "Aktualisierte Container (letzter Durchlauf)",
+            "es": "Contenedores actualizados (última pasada)"
+          }
+        },
+        {
+          "key": "failed",
+          "type": "number",
+          "label": {
+            "en": "Updates failed (last scan)",
+            "fr": "Mises à jour en échec (dernier passage)",
+            "de": "Fehlgeschlagene Aktualisierungen (letzter Durchlauf)",
+            "es": "Actualizaciones fallidas (última pasada)"
+          }
+        },
+        {
+          "key": "scans_total",
+          "type": "number",
+          "label": {
+            "en": "Scans since Watchtower started",
+            "fr": "Passages depuis le démarrage de Watchtower",
+            "de": "Durchläufe seit dem Start von Watchtower",
+            "es": "Pasadas desde el inicio de Watchtower"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "watchtower_status",
+      "label": {
+        "en": "Watchtower",
+        "fr": "Watchtower",
+        "de": "Watchtower",
+        "es": "Watchtower"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Last scan figures, Watchtower connection and an update button.",
+        "fr": "Chiffres du dernier passage, connexion à Watchtower et bouton de mise à jour.",
+        "de": "Werte des letzten Durchlaufs, Watchtower-Verbindung und ein Aktualisierungsknopf.",
+        "es": "Cifras de la última pasada, conexión con Watchtower y un botón de actualización."
+      },
+      "icon": "anchor",
+      "action_timeout_seconds": 60
     }
   ]
 }
